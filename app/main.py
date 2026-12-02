@@ -9,7 +9,7 @@ st.set_page_config(layout="wide")
 def main():
     datasets = load_datasets()
     if not datasets:
-        st.error("Aucun dataset trouvé (datasets/brut/...). Lance depuis la racine du projet.")
+        st.error("Aucun dataset trouvé.")
         return
 
     # 1) Sélection du dataset
