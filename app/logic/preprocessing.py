@@ -8,21 +8,28 @@ def force_binary(df, seuil=0.8):
     for col in df_cleaned.columns:
         try:
             # Nettoyage préliminaire : retirer espaces, apostrophes
-            col_cleaned = df_cleaned[col].astype(str).str.strip().str.replace("'", "").fillna("0")
-            col_cleaned = df_cleaned[col].replace([None, "None", "none", "NULL", "NaN", "nan"], pd.NA)
+            col_cleaned = df_cleaned[col].astype(str).str.strip().str.replace("'", "", regex=False)
+
+            # Remplacer les représentations de valeurs manquantes
+            col_cleaned = col_cleaned.replace([None, "None", "none", "NULL", "NaN", "nan"], pd.NA)
 
             # Compter combien de valeurs sont valides (0 ou 1)
             valides = col_cleaned[col_cleaned.isin(["0", "1"])]
-            ratio_valides = len(valides) / (col_cleaned.notna().sum())
+            nb_valides = col_cleaned.notna().sum()
+
+            if nb_valides == 0: 
+                continue
+
+            ratio_valides = len(valides) / nb_valides
 
             if ratio_valides >= seuil:
                 # Remplace les valeurs invalides par NaN
-                col_cleaned = col_cleaned.where(col_cleaned.isin(["0", "1"]), None)
-
-                # Conversion en int (automatiquement NaN si non-convertible)
-                df_cleaned[col] = col_cleaned.astype(float).astype("Int64")  # Int64 permet les NaN
+                col_cleaned = col_cleaned.where(col_cleaned.isin(["0", "1"]), pd.NA)
+                
+                # Conversion en entiers avec gestion des valeurs manquantes
+                df_cleaned[col] = col_cleaned.astype("Int64")  # Int64 permet les NaN
         except Exception as e:
-            # Ignore les colonnes foireuses
+            # Ignore les colonnes qui ne peuvent pas être converties
             pass
 
     return df_cleaned
@@ -101,8 +108,10 @@ def change_type_colonne(df):
         try:
             if chosen_type == "str":
                 df[col_to_change] = df[col_to_change].astype(str)
+
             elif chosen_type == "bool":
                 df[col_to_change] = df[col_to_change].astype(bool)
+
             else:
                 # Conversion numérique avec gestion des erreurs → NaN si impossible
                 df[col_to_change] = pd.to_numeric(
@@ -110,6 +119,7 @@ def change_type_colonne(df):
                 ).astype(chosen_type)
 
             st.success(f"Colonne '{col_to_change}' convertie en {chosen_type_label}.")
+            
         except Exception as e:
             st.error(f"Erreur lors de la conversion : {e}")
 

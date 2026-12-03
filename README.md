@@ -1,7 +1,8 @@
 # Stage de recherche 
 
 ## Description
-This project aims to process and visualise data from the ASIt (Atlas Syntaxique d'Italie).
+This project aims to process and visualise data from the ASIt (Atlas Syntaxique d'Italie).  
+The user is able to interact directly with the data (changing types, removing ) and to choose a type of visualisation.
 
 ## Requirements
 

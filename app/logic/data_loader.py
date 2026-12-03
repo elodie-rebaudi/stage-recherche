@@ -10,8 +10,8 @@ def get_user_choice(datasets):
 
 def load_datasets():
     data_files = {
-        "Embedded" : "datasets/brut/ASIt_examples_embedded_questions_220724.csv",
-        "Main" : "datasets/brut/ASIt_examples_main_questions_220724.csv"
+        "Embedded" : "datasets/ASIt_examples_embedded_questions_220724.csv",
+        "Main" : "datasets/ASIt_examples_main_questions_220724.csv"
     }
 
     datasets = {}
