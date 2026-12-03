@@ -2,8 +2,8 @@
 
 ## Description
 This project aims to process and visualise data from the ASIt (Atlas Syntaxique d'Italie).  
-These data are from https://nakala.fr/10.34847/nkl.0e7c4aq7 and were published by Mr Diego PESCARINI.
-The user is able to interact directly with the data (changing types, removing ) and to choose a type of visualisation.
+This data is from https://nakala.fr/10.34847/nkl.0e7c4aq7 and was published by Dr Diego PESCARINI.  
+The user is able to interact directly with the data (changing types, removing) and to choose a type of visualisation.
 
 ## Requirements
 
