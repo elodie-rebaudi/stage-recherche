@@ -9,7 +9,7 @@ The user is able to interact directly with the data (changing types, removing ) 
 
 Make sure you have installed:
 
-- Python 3.10 or higher
+- Python 3.13 or higher
 - Git
 
 ## Installation
